@@ -568,6 +568,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.ghqCloneLayout !== DEFAULT_UNIFIED_SETTINGS.ghqCloneLayout
       ? ["Clone into host folders"]
       : []),
+    ...(settings.newProjectReadmeCredit !== DEFAULT_UNIFIED_SETTINGS.newProjectReadmeCredit
+      ? ["Credit T3 Code in new project READMEs"]
+      : []),
     ...(settings.confirmThreadUnpin !== DEFAULT_UNIFIED_SETTINGS.confirmThreadUnpin
       ? ["Unpin confirmation"]
       : []),
@@ -685,6 +688,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       newWorktreesStartFromOrigin: DEFAULT_UNIFIED_SETTINGS.newWorktreesStartFromOrigin,
       addProjectBaseDirectory: DEFAULT_UNIFIED_SETTINGS.addProjectBaseDirectory,
       ghqCloneLayout: DEFAULT_UNIFIED_SETTINGS.ghqCloneLayout,
+      newProjectReadmeCredit: DEFAULT_UNIFIED_SETTINGS.newProjectReadmeCredit,
       confirmThreadArchive: DEFAULT_UNIFIED_SETTINGS.confirmThreadArchive,
       confirmThreadDelete: DEFAULT_UNIFIED_SETTINGS.confirmThreadDelete,
       confirmThreadUnpin: DEFAULT_UNIFIED_SETTINGS.confirmThreadUnpin,
@@ -1815,6 +1819,22 @@ export function ThreadsSettingsPanel() {
               checked={settings.ghqCloneLayout}
               onCheckedChange={(checked) => updateSettings({ ghqCloneLayout: Boolean(checked) })}
               aria-label="Clone into host folders"
+            />
+          }
+        />
+        <SettingsRow
+          serverScoped
+          settingKeys={["newProjectReadmeCredit"]}
+          title="Credit T3 Code in new project READMEs"
+          description='Adds a "Created in T3 Code" line to the README of projects you start from a name. Existing projects are not changed.'
+          control={
+            <ScopedSwitch
+              settingKeys={["newProjectReadmeCredit"]}
+              checked={settings.newProjectReadmeCredit}
+              onCheckedChange={(checked) =>
+                updateSettings({ newProjectReadmeCredit: Boolean(checked) })
+              }
+              aria-label="Credit T3 Code in new project READMEs"
             />
           }
         />
